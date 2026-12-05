@@ -26,15 +26,24 @@ flowchart LR
 - **Sem perda de dados:** sem rede ou sem broker, o nó continua gravando no SD e reenvia as pendências quando a conexão volta. O `seq` é crescente e persistente, e o banco descarta repetidas pela chave (`device_id`, `seq`).
 - **Nada bloqueia a torre:** rede, SD e MQTT rodam fora do caminho das regras de alarme.
 
-## Estrutura do repositório
+## Onde encontrar
 
-| Pasta | Conteúdo |
+| O que | Onde |
 |---|---|
-| [`spec/`](spec/) | Especificações: firmware ([FRS v1.5](spec/FRS_Edge-HTST_v1.5.md)) e aplicação ([SRS v1.0](spec/SRS_Aplicacao-HTST_v1.0.md)) |
-| [`docs/`](docs/) | Plano, tarefas, decisões de projeto, fluxograma do firmware e verificação de cada requisito |
-| [`firmware/`](firmware/) | Projeto PlatformIO do ESP32: `src/` (hardware), `lib/` (lógica sem hardware), `test/` (testes no PC) |
-| [`aplicacao/`](aplicacao/) | Mosquitto, fluxo do Node-RED, SQL do banco, dashboards do Grafana e instalador para Windows |
-| [`bancada/gerador-pulsos/`](bancada/gerador-pulsos/) | Firmware auxiliar que gera pulsos curtos para testar o filtro das entradas (FW-02) |
+| Especificação do firmware e da aplicação | [FRS v1.5](spec/FRS_Edge-HTST_v1.5.md) · [SRS v1.0](spec/SRS_Aplicacao-HTST_v1.0.md) |
+| Plano e escolhas técnicas | [plano.md](docs/plano.md) · [plano-aplicacao.md](docs/plano-aplicacao.md) |
+| Tarefas por bloco | [tarefas.md](docs/tarefas.md) |
+| Decisões de projeto (data, alternativa, motivo) | [decisoes.md](docs/decisoes.md) |
+| Fluxograma do firmware | [fluxograma.md](docs/fluxograma.md) |
+| Resultado e evidência de cada requisito | [verificacao.md](docs/verificacao.md) (FW) · [verificacao-aplicacao.md](docs/verificacao-aplicacao.md) (SW) |
+| Planilha do ensaio de bancada (12/11, cenários 1 e 3) | [docs/ensaios/](docs/ensaios/) |
+| Log de 5,4 h sem falha (FW-01) | [firmware/logs/](firmware/logs/) |
+| Código do firmware | [firmware/src/](firmware/src/) (hardware) · [firmware/lib/](firmware/lib/) (lógica, sem hardware) · [firmware/test/](firmware/test/) (testes no PC) |
+| Regras de alarme (centro do TCC) | [firmware/lib/alarme/](firmware/lib/alarme/) |
+| Banco de dados (tabelas e usuários) | [aplicacao/sql/](aplicacao/sql/) |
+| Dashboards do Grafana | [aplicacao/grafana/](aplicacao/grafana/) |
+| Instalador para Windows | [aplicacao/instalador/](aplicacao/instalador/) · [instalacao-aplicacao.md](docs/instalacao-aplicacao.md) |
+| Gerador de pulsos para o teste do FW-02 | [bancada/gerador-pulsos/](bancada/gerador-pulsos/) |
 
 ## Hardware
 
